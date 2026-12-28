@@ -44,22 +44,22 @@ function RiskGauge({ score }: { score: number }) {
     clamped >= 75 ? 'High Exposure' : clamped >= 50 ? 'Elevated' : clamped >= 30 ? 'Guarded' : 'Low Risk';
 
   return (
-    <div className="flex items-center gap-4">
-      <div className="relative w-28 h-16 flex items-end justify-center">
-        <svg viewBox="0 0 110 60" className="w-28 h-16 overflow-visible" aria-hidden="true">
+    <div className="flex items-center gap-3 min-w-0 w-full">
+      <div className="relative w-20 h-12 flex items-end justify-center shrink-0">
+        <svg viewBox="0 0 110 60" className="w-20 h-12 overflow-visible" aria-hidden="true">
           <path
             d="M 11 54 A 44 44 0 0 1 99 54"
             fill="none"
             stroke="currentColor"
             className="text-slate-200 dark:text-slate-800"
-            strokeWidth="10"
+            strokeWidth="11"
             strokeLinecap="round"
           />
           <path
             d="M 11 54 A 44 44 0 0 1 99 54"
             fill="none"
             stroke={strokeColor}
-            strokeWidth="10"
+            strokeWidth="11"
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={strokeDashoffset}
@@ -67,17 +67,17 @@ function RiskGauge({ score }: { score: number }) {
           />
         </svg>
         <div className="absolute bottom-0 text-center">
-          <div className="text-2xl font-extrabold font-mono leading-none">{clamped}</div>
+          <div className="text-lg font-extrabold font-mono leading-none">{clamped}</div>
         </div>
       </div>
-      <div>
-        <div className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+      <div className="min-w-0">
+        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
           Enterprise Risk
         </div>
-        <div className="text-sm font-bold mt-0.5" style={{ color: strokeColor }}>
+        <div className="text-sm font-bold mt-0.5 truncate" style={{ color: strokeColor }}>
           {label}
         </div>
-        <div className="text-[11px] text-slate-500 dark:text-slate-400">0–100 posture index</div>
+        <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">0–100 index</div>
       </div>
     </div>
   );

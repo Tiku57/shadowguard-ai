@@ -3,7 +3,8 @@
 > **Challenge:** Shadow AI Risk Scanner '26  
 > **Submission Entry ID:** `SA-FYVGX`  
 > **Repository:** https://github.com/Tiku57/shadowguard-ai  
-> **Live Demo URL:** *(Deployment in progress — updated upon live verification)*
+> **Live Demo URL:** https://shadowguard-ai-5noz.onrender.com  
+> **Health Endpoint:** https://shadowguard-ai-5noz.onrender.com/api/health
 
 ---
 

@@ -263,14 +263,14 @@ export function AuditLogsPage() {
           <table className="w-full text-left text-sm">
             <thead className="bg-slate-50 dark:bg-slate-950/80 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <tr>
-                <th className="px-4 py-3">Timestamp</th>
-                <th className="px-4 py-3">Dept &amp; Tool</th>
-                <th className="px-4 py-3">Verdict</th>
-                <th className="px-4 py-3">Severity</th>
-                <th className="px-4 py-3">Risk</th>
-                <th className="px-4 py-3">Masked Evidence Snippet</th>
-                <th className="px-4 py-3">Triage Status</th>
-                {canTriage && <th className="px-4 py-3 text-right">Forensics</th>}
+                <th className="px-3 py-3">Timestamp</th>
+                <th className="px-3 py-3">Dept &amp; Tool</th>
+                <th className="px-3 py-3">Verdict</th>
+                <th className="px-3 py-3">Severity</th>
+                <th className="px-3 py-3">Risk</th>
+                <th className="px-3 py-3">Masked Evidence</th>
+                <th className="px-3 py-3">Triage</th>
+                {canTriage && <th className="px-3 py-3 text-right">Forensics</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -283,25 +283,25 @@ export function AuditLogsPage() {
               ) : (
                 logs.map((log) => (
                   <tr key={log.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                    <td className="px-4 py-3 text-xs font-mono text-slate-500 whitespace-nowrap">
+                    <td className="px-3 py-3 text-[11px] font-mono text-slate-500 whitespace-nowrap">
                       {new Date(log.createdAt).toLocaleString()}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3 whitespace-nowrap">
                       <div className="text-xs font-bold text-slate-900 dark:text-white">
                         {log.toolName}
                       </div>
                       <div className="text-[11px] text-slate-500">{log.department}</div>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap">
+                    <td className="px-3 py-3 whitespace-nowrap">
                       <VerdictBadge verdict={log.verdict} />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3 whitespace-nowrap">
                       <SeverityBadge severity={log.severity} />
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3 whitespace-nowrap">
                       <RiskScoreBar score={log.riskScore} />
                     </td>
-                    <td className="px-4 py-3 max-w-sm">
+                    <td className="px-3 py-3 max-w-[220px]">
                       <div className="text-xs font-mono text-slate-700 dark:text-slate-300 truncate">
                         {log.maskedSnippet}
                       </div>
@@ -318,7 +318,7 @@ export function AuditLogsPage() {
                         </div>
                       )}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-3 py-3 whitespace-nowrap">
                       {canTriage ? (
                         <select
                           aria-label={`Incident status for ${log.id}`}
@@ -340,7 +340,7 @@ export function AuditLogsPage() {
                       )}
                     </td>
                     {canTriage && (
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-3 py-3 text-right whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() => handleReveal(log.id)}
