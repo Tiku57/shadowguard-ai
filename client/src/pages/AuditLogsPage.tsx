@@ -263,16 +263,16 @@ export function AuditLogsPage() {
 
         <div className="table-wrapper" tabIndex={0} role="region" aria-label="Security Audit Log">
           <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 dark:bg-slate-950/80 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <thead className="bg-slate-50 dark:bg-slate-950/80 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <tr>
-                <th className="px-3 py-3">Timestamp</th>
-                <th className="px-3 py-3">Dept &amp; Tool</th>
-                <th className="px-3 py-3">Verdict</th>
-                <th className="px-3 py-3">Severity</th>
-                <th className="px-3 py-3">Risk</th>
-                <th className="px-3 py-3">Masked Evidence</th>
-                <th className="px-3 py-3">Triage</th>
-                {canTriage && <th className="px-3 py-3 text-right">Forensics</th>}
+                <th className="px-2.5 py-3">Time</th>
+                <th className="px-2.5 py-3">Dept &amp; Tool</th>
+                <th className="px-2.5 py-3">Verdict</th>
+                <th className="px-2.5 py-3">Severity</th>
+                <th className="px-2.5 py-3">Risk</th>
+                <th className="px-2.5 py-3">Masked Evidence</th>
+                <th className="px-2.5 py-3">Triage</th>
+                {canTriage && <th className="px-2.5 py-3 text-right">Details</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
@@ -308,7 +308,7 @@ export function AuditLogsPage() {
                     <td className="px-2.5 py-2.5 whitespace-nowrap">
                       <RiskScoreBar score={log.riskScore} />
                     </td>
-                    <td className="px-2.5 py-2.5 max-w-[175px]">
+                    <td className="px-2.5 py-2.5 max-w-[140px]">
                       <div className="text-xs font-mono text-slate-700 dark:text-slate-300 truncate">
                         {log.maskedSnippet}
                       </div>

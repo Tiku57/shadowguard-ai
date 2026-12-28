@@ -238,8 +238,8 @@ export function ToolsRegistryPage() {
                     <div>{tool.category}</div>
                     <div className="text-[11px] text-slate-400">{tool.vendor}</div>
                   </td>
-                  <td className="px-3 py-3 whitespace-nowrap">
-                    <ToolStatusBadge status={tool.status} />
+                  <td className="px-2.5 py-3 whitespace-nowrap">
+                    <ToolStatusBadge status={tool.status} compact />
                   </td>
                   <td className="px-3 py-3 text-right font-mono text-xs font-semibold">
                     {tool.activeEmployees}

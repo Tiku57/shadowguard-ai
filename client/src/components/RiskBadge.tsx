@@ -50,7 +50,7 @@ export function VerdictBadge({ verdict, compact = false }: { verdict: string; co
   );
 }
 
-export function ToolStatusBadge({ status }: { status: string }) {
+export function ToolStatusBadge({ status, compact = false }: { status: string; compact?: boolean }) {
   const styles: Record<string, string> = {
     APPROVED:
       'bg-emerald-100 text-emerald-800 border-emerald-300 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800',
@@ -63,12 +63,12 @@ export function ToolStatusBadge({ status }: { status: string }) {
   const labels: Record<string, string> = {
     APPROVED: 'Approved',
     RESTRICTED: 'Restricted',
-    SHADOW: 'Shadow / Unauthorized',
+    SHADOW: compact ? 'Shadow AI' : 'Shadow / Unauthorized',
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold border ${
+      className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap ${
         styles[status] || styles.SHADOW
       }`}
     >
