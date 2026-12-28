@@ -23,7 +23,7 @@ export function SeverityBadge({ severity }: { severity: string }) {
   );
 }
 
-export function VerdictBadge({ verdict }: { verdict: string }) {
+export function VerdictBadge({ verdict, compact = false }: { verdict: string; compact?: boolean }) {
   const styles: Record<string, string> = {
     BLOCKED:
       'bg-rose-600 text-white border-rose-700 dark:bg-rose-600/90 dark:text-white dark:border-rose-500',
@@ -35,13 +35,13 @@ export function VerdictBadge({ verdict }: { verdict: string }) {
 
   const labels: Record<string, string> = {
     BLOCKED: 'BLOCKED',
-    REDACTED: 'REDACTED & ALLOWED',
+    REDACTED: compact ? 'REDACTED' : 'REDACTED & ALLOWED',
     ALLOWED: 'ALLOWED',
   };
 
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-bold border tracking-wide ${
+      className={`inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-bold border tracking-wide whitespace-nowrap ${
         styles[verdict] || styles.ALLOWED
       }`}
     >
@@ -132,8 +132,8 @@ export const RiskScoreBar: React.FC<{ score: number }> = ({ score }) => {
       : 'bg-emerald-500';
 
   return (
-    <div className="flex items-center gap-2">
-      <div className="w-16 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+    <div className="flex items-center gap-1.5">
+      <div className="w-10 h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden shrink-0">
         <div className={`h-full rounded-full ${color}`} style={{ width: `${Math.min(100, score)}%` }} />
       </div>
       <span className="text-xs font-mono font-semibold tabular-nums">{score}</span>

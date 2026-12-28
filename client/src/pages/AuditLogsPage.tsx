@@ -161,30 +161,32 @@ export function AuditLogsPage() {
       </div>
 
       {/* Filters Toolbar */}
-      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
         <form
           onSubmit={(e) => {
             e.preventDefault();
             fetchLogs(1);
           }}
-          className="lg:col-span-2 relative"
+          className="sm:col-span-2 lg:col-span-4"
         >
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
-          <input
-            type="search"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search tool, policy, category, snippet..."
-            aria-label="Search audit logs"
-            className="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
-          />
+          <div className="relative flex items-center">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
+            <input
+              type="search"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search tool, policy, snippet..."
+              aria-label="Search audit logs"
+              className="w-full h-9 pl-9 pr-3 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-cyan-500"
+            />
+          </div>
         </form>
 
         <select
           aria-label="Filter by Verdict"
           value={verdict}
           onChange={(e) => setVerdict(e.target.value)}
-          className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm"
+          className="lg:col-span-2 h-9 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-medium"
         >
           <option value="ALL">All Verdicts</option>
           <option value="BLOCKED">BLOCKED</option>
@@ -196,7 +198,7 @@ export function AuditLogsPage() {
           aria-label="Filter by Severity"
           value={severity}
           onChange={(e) => setSeverity(e.target.value)}
-          className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm"
+          className="lg:col-span-2 h-9 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-medium"
         >
           <option value="ALL">All Severities</option>
           <option value="CRITICAL">CRITICAL</option>
@@ -209,9 +211,9 @@ export function AuditLogsPage() {
           aria-label="Filter by Department"
           value={department}
           onChange={(e) => setDepartment(e.target.value)}
-          className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm"
+          className="lg:col-span-2 h-9 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-medium"
         >
-          <option value="ALL">All Departments</option>
+          <option value="ALL">All Depts</option>
           <option value="Engineering">Engineering</option>
           <option value="Finance">Finance</option>
           <option value="HR">HR</option>
@@ -224,7 +226,7 @@ export function AuditLogsPage() {
           aria-label="Filter by Incident Status"
           value={incidentStatus}
           onChange={(e) => setIncidentStatus(e.target.value)}
-          className="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm"
+          className="lg:col-span-2 h-9 px-2.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs font-medium"
         >
           <option value="ALL">All Statuses</option>
           <option value="OPEN">OPEN</option>
@@ -283,31 +285,36 @@ export function AuditLogsPage() {
               ) : (
                 logs.map((log) => (
                   <tr key={log.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                    <td className="px-3 py-3 text-[11px] font-mono text-slate-500 whitespace-nowrap">
-                      {new Date(log.createdAt).toLocaleString()}
+                    <td className="px-2.5 py-2.5 text-[11px] font-mono text-slate-500 whitespace-nowrap">
+                      {new Date(log.createdAt).toLocaleString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })}
                     </td>
-                    <td className="px-3 py-3 whitespace-nowrap">
+                    <td className="px-2.5 py-2.5 whitespace-nowrap">
                       <div className="text-xs font-bold text-slate-900 dark:text-white">
                         {log.toolName}
                       </div>
                       <div className="text-[11px] text-slate-500">{log.department}</div>
                     </td>
-                    <td className="px-3 py-3 whitespace-nowrap">
-                      <VerdictBadge verdict={log.verdict} />
+                    <td className="px-2.5 py-2.5 whitespace-nowrap">
+                      <VerdictBadge verdict={log.verdict} compact />
                     </td>
-                    <td className="px-3 py-3 whitespace-nowrap">
+                    <td className="px-2.5 py-2.5 whitespace-nowrap">
                       <SeverityBadge severity={log.severity} />
                     </td>
-                    <td className="px-3 py-3 whitespace-nowrap">
+                    <td className="px-2.5 py-2.5 whitespace-nowrap">
                       <RiskScoreBar score={log.riskScore} />
                     </td>
-                    <td className="px-3 py-3 max-w-[220px]">
+                    <td className="px-2.5 py-2.5 max-w-[175px]">
                       <div className="text-xs font-mono text-slate-700 dark:text-slate-300 truncate">
                         {log.maskedSnippet}
                       </div>
                       {log.detectedCategories.length > 0 && (
                         <div className="flex flex-wrap gap-1 mt-1">
-                          {log.detectedCategories.map((c) => (
+                          {log.detectedCategories.slice(0, 2).map((c) => (
                             <span
                               key={c}
                               className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
@@ -318,7 +325,7 @@ export function AuditLogsPage() {
                         </div>
                       )}
                     </td>
-                    <td className="px-3 py-3 whitespace-nowrap">
+                    <td className="px-2.5 py-2.5 whitespace-nowrap">
                       {canTriage ? (
                         <select
                           aria-label={`Incident status for ${log.id}`}
@@ -329,7 +336,7 @@ export function AuditLogsPage() {
                               e.target.value as 'OPEN' | 'INVESTIGATING' | 'RESOLVED'
                             )
                           }
-                          className="px-2 py-1 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-semibold"
+                          className="px-1.5 py-1 rounded-md border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-[11px] font-semibold"
                         >
                           <option value="OPEN">OPEN</option>
                           <option value="INVESTIGATING">INVESTIGATING</option>
@@ -340,12 +347,12 @@ export function AuditLogsPage() {
                       )}
                     </td>
                     {canTriage && (
-                      <td className="px-3 py-3 text-right whitespace-nowrap">
+                      <td className="px-2.5 py-2.5 text-right whitespace-nowrap">
                         <button
                           type="button"
                           onClick={() => handleReveal(log.id)}
                           disabled={revealingId === log.id}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400"
+                          className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-semibold border border-slate-300 dark:border-slate-700 hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400"
                         >
                           <Eye className="w-3.5 h-3.5" />
                           {revealingId === log.id ? '...' : 'Reveal'}

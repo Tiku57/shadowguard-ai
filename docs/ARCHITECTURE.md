@@ -108,7 +108,7 @@ sequenceDiagram
     UI->>API: Sends Bearer JWT + { toolName, department, prompt }
     API->>DB: Lookup AiTool registry status (APPROVED / RESTRICTED / SHADOW)
     API->>DLP: scanPrompt(prompt)
-    Note over DLP: Layer 1: Regex + Luhn + Source Code Heuristics<br/>Layer 2: Shannon Entropy Scanner<br/>Layer 3: Semantic Context Classifier
+    Note over DLP: Layer 1 (Regex/Luhn/Code) + Layer 2 (Shannon Entropy) + Layer 3 (Semantic)
     DLP-->>API: DlpScanResult (findings, categories, sanitizedPrompt, riskScore)
     API->>Pol: evaluatePolicies(scanResult, tool, department)
     Pol->>DB: Fetch enabled GovernancePolicy rules

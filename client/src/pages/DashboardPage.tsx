@@ -44,22 +44,28 @@ function RiskGauge({ score }: { score: number }) {
     clamped >= 75 ? 'High Exposure' : clamped >= 50 ? 'Elevated' : clamped >= 30 ? 'Guarded' : 'Low Risk';
 
   return (
-    <div className="flex items-center gap-3 min-w-0 w-full">
-      <div className="relative w-20 h-12 flex items-end justify-center shrink-0">
-        <svg viewBox="0 0 110 60" className="w-20 h-12 overflow-visible" aria-hidden="true">
+    <div className="flex flex-col justify-between w-full h-full">
+      <div className="flex items-center justify-between gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+        <span>Enterprise Risk</span>
+        <span className="text-[11px] font-bold" style={{ color: strokeColor }}>
+          {label}
+        </span>
+      </div>
+      <div className="relative w-24 h-12 mx-auto mt-1 flex items-end justify-center">
+        <svg viewBox="0 0 110 60" className="w-24 h-12 overflow-visible" aria-hidden="true">
           <path
             d="M 11 54 A 44 44 0 0 1 99 54"
             fill="none"
             stroke="currentColor"
             className="text-slate-200 dark:text-slate-800"
-            strokeWidth="11"
+            strokeWidth="10"
             strokeLinecap="round"
           />
           <path
             d="M 11 54 A 44 44 0 0 1 99 54"
             fill="none"
             stroke={strokeColor}
-            strokeWidth="11"
+            strokeWidth="10"
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={strokeDashoffset}
@@ -67,17 +73,11 @@ function RiskGauge({ score }: { score: number }) {
           />
         </svg>
         <div className="absolute bottom-0 text-center">
-          <div className="text-lg font-extrabold font-mono leading-none">{clamped}</div>
+          <div className="text-xl font-extrabold font-mono leading-none">{clamped}</div>
         </div>
       </div>
-      <div className="min-w-0">
-        <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
-          Enterprise Risk
-        </div>
-        <div className="text-sm font-bold mt-0.5 truncate" style={{ color: strokeColor }}>
-          {label}
-        </div>
-        <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate">0–100 index</div>
+      <div className="text-[11px] text-center text-slate-500 dark:text-slate-400 mt-1">
+        0–100 posture index
       </div>
     </div>
   );

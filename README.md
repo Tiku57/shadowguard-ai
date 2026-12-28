@@ -4,7 +4,8 @@
 > **Submission Entry ID:** `SA-FYVGX`  
 > **Repository:** https://github.com/Tiku57/shadowguard-ai  
 > **Live Demo URL:** https://shadowguard-ai-5noz.onrender.com  
-> **Health Endpoint:** https://shadowguard-ai-5noz.onrender.com/api/health
+> **Health Endpoint:** https://shadowguard-ai-5noz.onrender.com/api/health  
+> **Hosting Note (Render Free Tier):** The live demo runs on Render's free tier; after a period of inactivity, the very first request may take ~30–50 seconds for cold-start spin-up. On boot, the server automatically runs `prisma db push` and an idempotent seed so the platform always loads populated with rich demo telemetry.
 
 ---
 
@@ -19,6 +20,15 @@
 Enterprise employees are adopting consumer generative AI tools (`ChatGPT`, `Perplexity`, `DeepSeek`, `Claude`, browser extensions) far faster than security teams can govern them. Blanket bans routinely fail—pushing employees onto unmanaged personal devices—while unrestricted access exposes production API keys, proprietary source code, employee PII, and confidential M&A forecasts to third-party AI training pipelines.
 
 **ShadowGuard AI** replaces binary "allow everything or block everything" approaches with **Safe AI Enablement**: continuous Shadow AI discovery, real-time inline prompt inspection, automatic entity redaction, dynamic policy governance, and regulatory compliance readiness.
+
+### Answering the 4 Challenge Questions
+
+| Challenge Question | How ShadowGuard AI Solves It |
+| :--- | :--- |
+| **1. How can organizations identify which AI tools employees are using?** | The **Shadow AI Discovery & Tool Registry (`/tools`)** ingests simulated Secure Web Gateway (SWG) and browser extension telemetry (**Simulate Telemetry Sync**), cataloging every detected AI tool (`Approved`, `Restricted`, or `Shadow / Unauthorized`) with active employee counts, risk scores, and exposure volumes. |
+| **2. How can sensitive business data be detected before it is shared?** | The **Multi-Layer Real-Time DLP Engine** inspects every outbound prompt inline (< 15ms) across **Layer 1 (Regex + Luhn validation + Source Code heuristics)**, **Layer 2 (Shannon Entropy scanning for unknown secrets)**, and **Layer 3 (Semantic Context classification for M&A/financial/legal IP)** prior to upstream transmission. |
+| **3. How can AI usage policies be monitored and enforced?** | The **Policy Engine (`/policies`)** provides live CRUD rules scoped by tool status (`ALL_UNAUTHORIZED`, `ALL`, or named tool), data category, and department. Policy edits, toggles, or tool status updates take effect immediately on the next prompt scan (`BLOCK`, `REDACT`, `WARN`, `ALLOW`) and log immutable alerts in `/audit-logs`. |
+| **4. How can leaders measure enterprise AI risks while encouraging responsible AI adoption?** | The **Executive Governance Dashboard (`/dashboard`)** tracks an **Enterprise AI Risk Score (0–100 gauge)**, **Safe AI Adoption Rate (%)** (measuring safely enabled Clean + Auto-Redacted prompts), department risk breakdowns, 30-day trends, and dynamic **GDPR / SOC 2 / HIPAA / EU AI Act** compliance readiness scorecards. |
 
 ---
 

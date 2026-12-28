@@ -23,6 +23,7 @@ dist/
 build/
 client/dist/
 server/dist/
+*.tsbuildinfo
 
 # Logs & misc
 *.log

@@ -215,46 +215,51 @@ export function ToolsRegistryPage() {
           <table className="w-full text-left text-sm">
             <thead className="bg-slate-50 dark:bg-slate-950/80 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
               <tr>
-                <th className="px-4 py-3">Tool Name</th>
-                <th className="px-4 py-3">Category</th>
-                <th className="px-4 py-3">Approval Status</th>
-                <th className="px-4 py-3 text-right">Active Employees</th>
-                <th className="px-4 py-3">Risk Score</th>
-                <th className="px-4 py-3 text-right">Data Exposure</th>
-                <th className="px-4 py-3">Last Seen</th>
-                {isAdmin && <th className="px-4 py-3">Governance Action</th>}
+                <th className="px-3 py-3">Tool Name</th>
+                <th className="px-3 py-3">Category</th>
+                <th className="px-3 py-3">Status</th>
+                <th className="px-3 py-3 text-right">Users</th>
+                <th className="px-3 py-3">Risk</th>
+                <th className="px-3 py-3 text-right">Exposure</th>
+                <th className="px-3 py-3">Last Seen</th>
+                {isAdmin && <th className="px-3 py-3">Action</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
               {filteredTools.map((tool) => (
                 <tr key={tool.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/40">
-                  <th scope="row" className="px-4 py-3.5 font-semibold text-slate-900 dark:text-white">
-                    <div>{tool.name}</div>
-                    <div className="text-xs font-mono font-normal text-slate-500 dark:text-slate-400">
+                  <th scope="row" className="px-3 py-3 font-semibold text-slate-900 dark:text-white whitespace-nowrap">
+                    <div className="text-xs font-bold">{tool.name}</div>
+                    <div className="text-[11px] font-mono font-normal text-slate-500 dark:text-slate-400">
                       {tool.domain}
                     </div>
                   </th>
-                  <td className="px-4 py-3.5 text-xs text-slate-600 dark:text-slate-300">
+                  <td className="px-3 py-3 text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
                     <div>{tool.category}</div>
                     <div className="text-[11px] text-slate-400">{tool.vendor}</div>
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-3 py-3 whitespace-nowrap">
                     <ToolStatusBadge status={tool.status} />
                   </td>
-                  <td className="px-4 py-3.5 text-right font-mono font-semibold">
+                  <td className="px-3 py-3 text-right font-mono text-xs font-semibold">
                     {tool.activeEmployees}
                   </td>
-                  <td className="px-4 py-3.5">
+                  <td className="px-3 py-3 whitespace-nowrap">
                     <RiskScoreBar score={tool.riskScore} />
                   </td>
-                  <td className="px-4 py-3.5 text-right font-mono text-xs">
+                  <td className="px-3 py-3 text-right font-mono text-xs whitespace-nowrap">
                     {tool.dataExposureVolumeKb.toLocaleString()} KB
                   </td>
-                  <td className="px-4 py-3.5 text-xs font-mono text-slate-500 whitespace-nowrap">
-                    {new Date(tool.lastSeenAt).toLocaleString()}
+                  <td className="px-3 py-3 text-[11px] font-mono text-slate-500 whitespace-nowrap">
+                    {new Date(tool.lastSeenAt).toLocaleString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      hour: '2-digit',
+                      minute: '2-digit',
+                    })}
                   </td>
                   {isAdmin && (
-                    <td className="px-4 py-3.5">
+                    <td className="px-3 py-3 whitespace-nowrap">
                       <select
                         aria-label={`Change status for ${tool.name}`}
                         value={tool.status}
@@ -265,11 +270,11 @@ export function ToolsRegistryPage() {
                             e.target.value as 'APPROVED' | 'RESTRICTED' | 'SHADOW'
                           )
                         }
-                        className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500 disabled:opacity-50"
+                        className="px-2 py-1 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-500 disabled:opacity-50"
                       >
-                        <option value="APPROVED">Set Approved</option>
-                        <option value="RESTRICTED">Set Restricted</option>
-                        <option value="SHADOW">Set Shadow</option>
+                        <option value="APPROVED">Approved</option>
+                        <option value="RESTRICTED">Restricted</option>
+                        <option value="SHADOW">Shadow</option>
                       </select>
                     </td>
                   )}
