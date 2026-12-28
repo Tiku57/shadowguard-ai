@@ -1,0 +1,18 @@
+{
+  "name": "shadowguard-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ShadowGuard AI - Enterprise AI Governance & Real-Time DLP Platform (Entry ID: SA-FYVGX)",
+  "scripts": {
+    "install:all": "npm install && npm --prefix server install && npm --prefix client install",
+    "dev": "concurrently -n API,WEB -c cyan,emerald \"npm --prefix server run dev\" \"npm --prefix client run dev\"",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "start": "npm --prefix server run start",
+    "db:push": "npm --prefix server run db:push",
+    "db:seed": "npm --prefix server run db:seed",
+    "test": "npm --prefix server run test"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
