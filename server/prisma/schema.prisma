@@ -1,0 +1,98 @@
+// ShadowGuard AI — Prisma Database Schema (Entry ID: SA-FYVGX)
+// Uses SQLite by default for zero-config deployment; swap provider to "postgresql" for managed Postgres.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String            @id @default(cuid())
+  email        String            @unique
+  passwordHash String
+  displayName  String
+  role         String            // ADMIN | ANALYST | EMPLOYEE
+  department   String            // Security | Engineering | Finance | Marketing | HR | Sales
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  scanEvents   PromptScanEvent[]
+}
+
+model AiTool {
+  id                   String            @id @default(cuid())
+  name                 String            @unique
+  slug                 String            @unique
+  vendor               String
+  category             String
+  domain               String
+  status               String            // APPROVED | RESTRICTED | SHADOW
+  activeEmployees      Int               @default(0)
+  riskScore            Int               @default(50)
+  dataExposureVolumeKb Int               @default(0)
+  lastSeenAt           DateTime          @default(now())
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+  scanEvents           PromptScanEvent[]
+}
+
+model GovernancePolicy {
+  id              String            @id @default(cuid())
+  name            String            @unique
+  description     String
+  enabled         Boolean           @default(true)
+  targetTools     String            // JSON array: ["ALL_UNAUTHORIZED"] | ["ALL"] | ["ChatGPT", ...]
+  dataCategories  String            // JSON array: ["API_KEY", "PII", "SOURCE_CODE", "FINANCIAL", "IP_CONFIDENTIAL", "HIGH_ENTROPY"]
+  departmentScope String            @default("ALL")
+  action          String            // BLOCK | REDACT | WARN | ALLOW
+  severity        String            // CRITICAL | HIGH | MEDIUM | LOW
+  complianceTag   String            // GDPR | SOC2 | HIPAA | EU_AI_ACT
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  triggeredEvents PromptScanEvent[]
+}
+
+model PromptScanEvent {
+  id                 String            @id @default(cuid())
+  userId             String
+  user               User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  department         String
+  toolId             String
+  tool               AiTool            @relation(fields: [toolId], references: [id], onDelete: Cascade)
+  toolName           String
+  policyId           String?
+  policy             GovernancePolicy? @relation(fields: [policyId], references: [id], onDelete: SetNull)
+  policyName         String?
+  originalPrompt     String
+  sanitizedPrompt    String
+  maskedSnippet      String
+  verdict            String            // BLOCKED | REDACTED | ALLOWED
+  severity           String            // CRITICAL | HIGH | MEDIUM | LOW
+  riskScore          Int               @default(0)
+  detectedCategories String            // JSON array of matched categories
+  findingsJson       String            // JSON array of detailed DLP findings
+  complianceTags     String            // JSON array of mapped regulatory frameworks
+  incidentStatus     String            @default("OPEN") // OPEN | INVESTIGATING | RESOLVED
+  semanticSummary    String?
+  aiResponse         String?
+  latencyMs          Int               @default(18)
+  createdAt          DateTime          @default(now())
+
+  @@index([createdAt])
+  @@index([verdict])
+  @@index([department])
+  @@index([severity])
+  @@index([incidentStatus])
+}
+
+model TelemetrySyncLog {
+  id                 String   @id @default(cuid())
+  source             String
+  eventsIngested     Int
+  newToolsDiscovered Int
+  summary            String
+  createdAt          DateTime @default(now())
+}
