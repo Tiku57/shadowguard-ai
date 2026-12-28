@@ -190,32 +190,34 @@ npm start
 
 ```text
 shadowguard-ai/
-├── client/                         # React + Vite + TypeScript + Tailwind CSS v3.4.17 SPA
-│   ├── index.html                  # FOUC-free color-scheme bootstrap
+├── client/                     # React 18 + Vite + TS + Tailwind v3.4 SPA
+│   ├── index.html              # FOUC-free color-scheme bootstrap
 │   └── src/
-│       ├── components/             # Layout (RBAC sidebar + switcher), RiskBadge
-│       ├── context/                # AuthContext (JWT), ThemeContext (Light/Dark sync)
-│       ├── lib/                    # Typed apiFetch + CSV download helper
-│       ├── pages/                  # Login, Dashboard, Interceptor, ToolsRegistry, Policies, AuditLogs
-│       └── types/                  # Shared frontend TypeScript contracts
-├── server/                         # Node.js + Express + TypeScript + Prisma API
+│       ├── components/         # Layout (RBAC sidebar), RiskBadge
+│       ├── context/            # AuthContext (JWT), ThemeContext
+│       ├── lib/                # Typed apiFetch + CSV export helper
+│       ├── pages/              # Login, Dashboard, Interceptor, Registry,
+│       │                       # Policies, AuditLogs
+│       └── types/              # Shared TypeScript contracts
+├── server/                     # Node.js + Express + TS + Prisma API
 │   ├── prisma/
-│   │   ├── schema.prisma           # 5 models: User, AiTool, GovernancePolicy, PromptScanEvent, TelemetrySyncLog
-│   │   └── seed.ts                 # CLI entrypoint for idempotent seed
+│   │   ├── schema.prisma       # 5 Prisma models (SQLite / PostgreSQL)
+│   │   └── seed.ts             # Idempotent seed CLI entrypoint
 │   └── src/
-│       ├── db/                     # prisma client, idempotent seedService, self-healing bootstrap
-│       ├── middleware/             # JWT authenticate + requireRole RBAC guard
-│       ├── routes/                 # auth, interceptor, dashboard, tools, policies, auditLogs
-│       ├── services/               # Multi-layer dlpEngine, dlpEngine.test.ts, policyEngine
-│       └── index.ts                # Express API + /api/health + production SPA static server
+│       ├── db/                 # Prisma client, seedService, bootstrap
+│       ├── middleware/         # JWT authenticate + RBAC requireRole
+│       ├── routes/             # auth, interceptor, dashboard, tools,
+│       │                       # policies, auditLogs
+│       ├── services/           # dlpEngine, dlpEngine.test, policyEngine
+│       └── index.ts            # Express API + /api/health + SPA server
 ├── docs/
-│   ├── assets/                     # Custom banner.svg, logo.svg, and live Dark Mode screenshots
-│   ├── ARCHITECTURE.md             # System architecture & DLP sequence diagrams
-│   ├── DATABASE_SCHEMA.md          # ER diagram & PostgreSQL migration guide
-│   └── BUSINESS_CASE_STUDY.md      # Breach cost, ROI vs blanket bans, 90-day rollout roadmap
-├── render.yaml                     # Zero-friction single-service Render deployment blueprint
-├── .env.example                    # Environment template (optional GEMINI_API_KEY)
-└── package.json                    # Monorepo scripts (install:all, dev, build, start, test)
+│   ├── assets/                 # banner.svg, logo.svg, live screenshots
+│   ├── ARCHITECTURE.md         # Architecture & DLP sequence diagrams
+│   ├── DATABASE_SCHEMA.md      # ER diagram & PostgreSQL swap guide
+│   └── BUSINESS_CASE_STUDY.md  # ROI analysis & 90-day rollout plan
+├── render.yaml                 # Single-service Render blueprint
+├── .env.example                # Environment variable template
+└── package.json                # Monorepo scripts
 ```
 
 </details>
