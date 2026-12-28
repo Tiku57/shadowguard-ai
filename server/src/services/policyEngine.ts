@@ -52,7 +52,7 @@ function safeParseArray(json: string): string[] {
 
 function matchesTargetTool(targetTools: string[], tool: AiTool): boolean {
   if (targetTools.includes('ALL')) return true;
-  if (targetTools.includes('ALL_UNAUTHORIZED') && tool.status !== 'APPROVED') return true;
+  if (targetTools.includes('ALL_UNAUTHORIZED') && tool.status === 'SHADOW') return true;
   return targetTools.some((t) => t.toLowerCase() === tool.name.toLowerCase());
 }
 
