@@ -1,0 +1,21 @@
+# ShadowGuard AI — Render Blueprint for Zero-Friction Single-Service Deployment
+# Entry ID: SA-FYVGX
+
+services:
+  - type: web
+    name: shadowguard-ai
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install --include=dev && npm --prefix server install --include=dev && npm --prefix client install --include=dev && npm run build
+    startCommand: npm --prefix server run db:push && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:./dev.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
